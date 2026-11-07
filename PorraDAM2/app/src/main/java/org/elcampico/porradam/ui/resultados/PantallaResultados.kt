@@ -10,7 +10,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.CalendarToday
 import androidx.compose.material.icons.filled.EmojiEvents
-import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.SportsSoccer
@@ -25,6 +24,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.elcampico.porradam.data.JornadaDePrueba
 
+/**
+ * Pantalla que muestra los resultados oficiales de los partidos de la jornada seleccionada,
+ * comparándolos con los pronósticos realizados por el usuario y detallando los puntos conseguidos.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Preview(showBackground = true)
 @Composable
@@ -34,6 +37,7 @@ fun PantallaResultados(
     Scaffold(
         modifier = modifier.fillMaxSize(),
         containerColor = Color(0xFFF4F6F8),
+        // Barra superior de la aplicación
         topBar = {
             TopAppBar(
                 title = {
@@ -69,8 +73,8 @@ fun PantallaResultados(
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.White)
             )
         },
+        // Barra de navegación inferior fija con la pestaña de Resultados activa
         bottomBar = {
-            // Barra de navegación inferior idéntica al diseño
             Surface(
                 modifier = Modifier.fillMaxWidth(),
                 color = Color.White,
@@ -84,28 +88,24 @@ fun PantallaResultados(
                         horizontalArrangement = Arrangement.SpaceAround,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        // Opción Jornada
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
                             IconButton(onClick = { }) {
                                 Icon(Icons.Default.CalendarToday, contentDescription = "Jornada", tint = Color.Gray)
                             }
                             Text("Jornada", fontSize = 11.sp, color = Color.Gray)
                         }
-                        // Opción Resultados (Activa en verde)
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
                             IconButton(onClick = { }) {
                                 Icon(Icons.Default.SportsSoccer, contentDescription = "Resultados", tint = Color(0xFF0F5132))
                             }
                             Text("Resultados", fontSize = 11.sp, color = Color(0xFF0F5132), fontWeight = FontWeight.Bold)
                         }
-                        // Opción Clasificación
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
                             IconButton(onClick = { }) {
                                 Icon(Icons.Default.EmojiEvents, contentDescription = "Clasificación", tint = Color.Gray)
                             }
                             Text("Clasificación", fontSize = 11.sp, color = Color.Gray)
                         }
-                        // Opción Perfil
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
                             IconButton(onClick = { }) {
                                 Icon(Icons.Default.Person, contentDescription = "Perfil", tint = Color.Gray)
@@ -113,7 +113,6 @@ fun PantallaResultados(
                             Text("Perfil", fontSize = 11.sp, color = Color.Gray)
                         }
                     }
-                    // Línea indicadora inferior típica de Android
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -140,7 +139,7 @@ fun PantallaResultados(
         ) {
             Spacer(modifier = Modifier.height(4.dp))
 
-            // Cabecera con título y selector de jornada desplegable
+            // Cabecera con título, subtítulo y selector desplegable de jornada
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -162,7 +161,6 @@ fun PantallaResultados(
                     )
                 }
 
-                // Desplegable "Jornada 1"
                 Surface(
                     shape = RoundedCornerShape(12.dp),
                     color = Color.White,
@@ -189,7 +187,7 @@ fun PantallaResultados(
                 }
             }
 
-            // Lista de partidos con resultados simulados
+            // Lista vertical con los resultados de los partidos y la tarjeta resumen final
             LazyColumn(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -197,9 +195,8 @@ fun PantallaResultados(
                 verticalArrangement = Arrangement.spacedBy(12.dp),
                 contentPadding = PaddingValues(bottom = 8.dp)
             ) {
-                // Lista de partidos de prueba mapeados con datos simulados de goles oficiales y porra
                 items(JornadaDePrueba.partidos) { partido ->
-                    // Comparamos el id de forma segura manejando cadenas de texto
+                    // Datos simulados de marcadores oficiales y pronosticados según el ID del partido
                     val (golesOficialLocal, golesOficialVisitante, golesPorraLocal, golesPorraVisitante, puntos) = when (partido.id.toString()) {
                         "1" -> listOf(2, 1, 2, 1, 8)
                         "2" -> listOf(3, 0, 2, 0, 4)
@@ -218,7 +215,7 @@ fun PantallaResultados(
                     )
                 }
 
-                // Tarjeta inferior de Total Jornada
+                // Tarjeta inferior que resume el total de puntos conseguidos en la jornada
                 item {
                     Card(
                         modifier = Modifier.fillMaxWidth(),

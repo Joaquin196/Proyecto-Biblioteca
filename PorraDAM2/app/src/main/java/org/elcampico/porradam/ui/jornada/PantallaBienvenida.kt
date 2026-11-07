@@ -22,16 +22,20 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.elcampico.porradam.R
 
+/**
+ * Pantalla inicial de bienvenida e identificación donde el usuario introduce
+ * su alias y el código del grupo para acceder a la porra de clase.
+ */
 @Composable
 fun PantallaBienvenida(
     onEntrarClick: (alias: String, codigo: String) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    // Estados para guardar lo que escribe el usuario en los campos
+    // Estados persistentes para almacenar el texto introducido en los campos de texto
     var alias by rememberSaveable { mutableStateOf("") }
     var codigoGrupo by rememberSaveable { mutableStateOf("") }
 
-    // Definición del degradado (Scrim) para oscurecer la foto por capas y que se lea el texto
+    // Degradado vertical oscuro (Scrim) superpuesto para garantizar la legibilidad del texto sobre el fondo
     val scrimBrush = Brush.verticalGradient(
         colors = listOf(
             Color.Black.copy(alpha = 0.3f),
@@ -39,26 +43,26 @@ fun PantallaBienvenida(
         )
     )
 
-    // 1. Box raíz que ocupa toda la pantalla (capas)
+    // Contenedor principal en capas que ocupa toda la pantalla
     Box(
         modifier = modifier.fillMaxSize()
     ) {
         // Capa 1: Imagen de fondo a pantalla completa
         Image(
-            painter = painterResource(id = R.drawable.fondo_pantalla_hd), // Cambia por tu recurso de imagen
+            painter = painterResource(id = R.drawable.fondo_pantalla_hd),
             contentDescription = null,
             contentScale = androidx.compose.ui.layout.ContentScale.Crop,
             modifier = Modifier.matchParentSize()
         )
 
-        // Capa 2: Degradado oscuro (Scrim) superpuesto
+        // Capa 2: Filtro de degradado oscuro sobre la imagen
         Box(
             modifier = Modifier
                 .matchParentSize()
                 .background(scrimBrush)
         )
 
-        // Capa 3: Contenido principal (Títulos arriba y Tarjeta blanca abajo)
+        // Capa 3: Contenedor con los elementos de texto arriba y la tarjeta de acceso abajo
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -66,10 +70,9 @@ fun PantallaBienvenida(
             verticalArrangement = Arrangement.SpaceBetween,
             horizontalAlignment = Alignment.Start
         ) {
-            // Espaciador superior para empujar el título hacia la zona central superior
             Spacer(modifier = Modifier.height(40.dp))
 
-            // Textos principales de la cabecera
+            // Cabecera con el título de la aplicación y la descripción motivacional
             Column(
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
@@ -85,7 +88,7 @@ fun PantallaBienvenida(
                     )
                     Text(
                         text = "DAM",
-                        color = Color(0xFF63D99B), // Verde característico del tema
+                        color = Color(0xFF63D99B), // Verde corporativo característico
                         fontSize = 36.sp,
                         fontWeight = FontWeight.Bold
                     )
@@ -98,7 +101,7 @@ fun PantallaBienvenida(
                 )
             }
 
-            // Tarjeta inferior flotante con esquinas muy redondeadas (Blanca)
+            // Tarjeta inferior blanca flotante con los campos de entrada y botón de acceso
             Card(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -113,7 +116,7 @@ fun PantallaBienvenida(
                         .padding(24.dp),
                     verticalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
-                    // Campo 1: Tu Alias
+                    // Campo de texto para introducir el Alias del usuario
                     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         Text(
                             text = "TU ALIAS",
@@ -143,7 +146,7 @@ fun PantallaBienvenida(
                         )
                     }
 
-                    // Campo 2: Código del Grupo
+                    // Campo de texto para introducir el código del grupo o clase
                     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         Text(
                             text = "CÓDIGO DEL GRUPO",
@@ -175,7 +178,7 @@ fun PantallaBienvenida(
 
                     Spacer(modifier = Modifier.height(4.dp))
 
-                    // Botón inferior negro con flecha de acceso
+                    // Botón principal de acción para entrar en la porra
                     Button(
                         onClick = { onEntrarClick(alias, codigoGrupo) },
                         modifier = Modifier

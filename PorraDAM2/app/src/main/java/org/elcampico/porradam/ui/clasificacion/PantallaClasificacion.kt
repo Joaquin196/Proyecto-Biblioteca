@@ -22,6 +22,9 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
+/**
+ * Modelo de datos que representa a cada participante en la tabla de clasificación.
+ */
 data class Participante(
     val puesto: Int,
     val nombre: String,
@@ -35,6 +38,7 @@ data class Participante(
 fun PantallaClasificacion(
     modifier: Modifier = Modifier
 ) {
+    // Lista de prueba con los compañeros de clase y sus puntuaciones acumuladas
     val listaParticipantes = listOf(
         Participante(1, "Nicolas", 142),
         Participante(2, "Pablo", 135),
@@ -49,6 +53,7 @@ fun PantallaClasificacion(
     Scaffold(
         modifier = modifier.fillMaxSize(),
         containerColor = Color(0xFFF4F6F8),
+        // Barra superior de la aplicación
         topBar = {
             TopAppBar(
                 title = {
@@ -84,6 +89,7 @@ fun PantallaClasificacion(
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.White)
             )
         },
+        // Barra de navegación inferior fija con el icono de Clasificación activo
         bottomBar = {
             Surface(
                 modifier = Modifier.fillMaxWidth(),
@@ -149,6 +155,7 @@ fun PantallaClasificacion(
         ) {
             Spacer(modifier = Modifier.height(4.dp))
 
+            // Cabecera de la sección
             Column(
                 verticalArrangement = Arrangement.spacedBy(2.dp)
             ) {
@@ -165,6 +172,7 @@ fun PantallaClasificacion(
                 )
             }
 
+            // Lista vertical desplazable con los participantes ordenados por puntos
             LazyColumn(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -175,6 +183,7 @@ fun PantallaClasificacion(
                 itemsIndexed(listaParticipantes) { index, participante ->
                     val puestoReal = index + 1
 
+                    // Destaca el fondo en verde claro si es el usuario actual (Joaquín)
                     val colorFondo = if (participante.esUsuarioActual) {
                         Color(0xFFE8F5E9)
                     } else {
@@ -198,12 +207,13 @@ fun PantallaClasificacion(
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(16.dp)
                             ) {
+                                // Insignia circular para la posición (con colores de podio para el Top 3)
                                 Surface(
                                     shape = CircleShape,
                                     color = when (puestoReal) {
-                                        1 -> Color(0xFFFFD700)
-                                        2 -> Color(0xFFC0C0C0)
-                                        3 -> Color(0xFFCD7F32)
+                                        1 -> Color(0xFFFFD700) // Oro
+                                        2 -> Color(0xFFC0C0C0) // Plata
+                                        3 -> Color(0xFFCD7F32) // Bronce
                                         else -> Color(0xFFE9ECEF)
                                     },
                                     modifier = Modifier.size(32.dp)
@@ -226,6 +236,7 @@ fun PantallaClasificacion(
                                 )
                             }
 
+                            // Puntuación total del participante
                             Text(
                                 text = "${participante.puntos} pts",
                                 fontSize = 16.sp,

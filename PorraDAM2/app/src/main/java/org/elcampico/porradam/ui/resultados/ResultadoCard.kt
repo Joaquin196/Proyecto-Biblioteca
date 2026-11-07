@@ -13,6 +13,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.elcampico.porradam.data.model.Partido
 
+/**
+ * Tarjeta que muestra el enfrentamiento oficial de un partido, el marcador real,
+ * la predicción (porra) introducida por el usuario y los puntos obtenidos en formato de insignia.
+ */
 @Composable
 fun ResultadoCard(
     partido: Partido,
@@ -23,10 +27,10 @@ fun ResultadoCard(
     puntosObtenidos: Int,
     modifier: Modifier = Modifier
 ) {
-    // Definimos el color de la insignia de puntos según el acierto (verde si suma, rojo/gris si es 0)
+    // Define el color de fondo y de texto de la insignia según si se han sumado puntos o no
     val (colorFondoPuntos, colorTextoPuntos) = when {
-        puntosObtenidos > 0 -> Pair(Color(0xFFD1E7DD), Color(0xFF0F5132)) // Verde éxito
-        else -> Pair(Color(0xFFF8D7DA), Color(0xFF842029)) // Rojo fallo
+        puntosObtenidos > 0 -> Pair(Color(0xFFD1E7DD), Color(0xFF0F5132)) // Verde éxito (acierto)
+        else -> Pair(Color(0xFFF8D7DA), Color(0xFF842029)) // Rojo fallo (sin puntos)
     }
 
     Card(
@@ -42,12 +46,12 @@ fun ResultadoCard(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            // Columna izquierda: Equipos y la porra del usuario
+            // Columna principal con los nombres de los equipos, marcadores oficiales y la porra del usuario
             Column(
                 modifier = Modifier.weight(1f),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                // Fila Equipo Local
+                // Fila del equipo local y sus goles oficiales
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -67,7 +71,7 @@ fun ResultadoCard(
                     )
                 }
 
-                // Fila Equipo Visitante
+                // Fila del equipo visitante y sus goles oficiales
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -89,7 +93,7 @@ fun ResultadoCard(
 
                 Spacer(modifier = Modifier.height(2.dp))
 
-                // Etiqueta de "Tu porra"
+                // Etiqueta informativa que muestra el pronóstico (porra) que guardó el usuario
                 Surface(
                     shape = RoundedCornerShape(8.dp),
                     color = Color(0xFFF1F3F5)
@@ -106,7 +110,7 @@ fun ResultadoCard(
 
             Spacer(modifier = Modifier.width(16.dp))
 
-            // Insignia lateral de puntos obtenidos (+8, +4, 0...)
+            // Insignia lateral que destaca los puntos obtenidos en este partido concreto
             Surface(
                 shape = RoundedCornerShape(12.dp),
                 color = colorFondoPuntos,

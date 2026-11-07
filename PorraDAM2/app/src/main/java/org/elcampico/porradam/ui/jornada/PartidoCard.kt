@@ -13,6 +13,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.elcampico.porradam.data.model.Partido
 
+/**
+ * Tarjeta individual que representa un partido de la jornada, permitiendo
+ * al usuario introducir los goles pronosticados para el equipo local y visitante.
+ */
 @Composable
 fun PartidoCard(
     partido: Partido,
@@ -30,21 +34,25 @@ fun PartidoCard(
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            // Fila Equipo Local
+            // Fila correspondiente al equipo local y su marcador pronosticado
             FilaEquipoPartido(
                 nombreEquipo = partido.local.nombre,
-                goles = "2" // Valor estático por ahora
+                goles = "2" // Valor estático provisional para pruebas
             )
 
-            // Fila Equipo Visitante
+            // Fila correspondiente al equipo visitante y su marcador pronosticado
             FilaEquipoPartido(
                 nombreEquipo = partido.visitante.nombre,
-                goles = "1" // Valor estático por ahora
+                goles = "1" // Valor estático provisional para pruebas
             )
         }
     }
 }
 
+/**
+ * Subcomponente interno que estructura la línea de cada equipo dentro de la tarjeta,
+ * mostrando su nombre, la caja con los goles y los botones de incremento/decremento.
+ */
 @Composable
 private fun FilaEquipoPartido(
     nombreEquipo: String,
@@ -71,6 +79,7 @@ private fun FilaEquipoPartido(
             horizontalArrangement = Arrangement.spacedBy(6.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
+            // Caja visual que muestra el número actual de goles introducidos
             Surface(
                 shape = RoundedCornerShape(8.dp),
                 color = Color(0xFFF8F9FA),
@@ -84,6 +93,7 @@ private fun FilaEquipoPartido(
                 )
             }
 
+            // Botones en columna para subir o bajar la cantidad de goles (incrementar/reducir)
             Column(
                 verticalArrangement = Arrangement.spacedBy(2.dp)
             ) {
