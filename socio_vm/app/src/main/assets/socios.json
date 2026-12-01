@@ -1,0 +1,29 @@
+[
+  {
+    "nombre": "Ana",
+    "correo": "ana@correo.es",
+    "telefono": "98898",
+    "tipo": "ESTUDIANTE"
+  },
+  {
+    "nombre": "Luis",
+    "correo": "luis@correo.es",
+    "telefono": 93252,
+    "tipo": "FAMILIA"
+  },
+  {
+    "nombre": "Marta",
+    "correo": "marta@correo.es",
+    "telefono": 23587,
+    "tipo": "PROFESORADO"
+  },
+  {
+    "nombre": "Pepe",
+    "correo": "pepe@correo.es",
+    "telefono": 82643,
+    "tipo": "PROFESORADO"
+  }
+
+
+
+]

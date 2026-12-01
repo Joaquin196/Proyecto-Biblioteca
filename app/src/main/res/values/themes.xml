@@ -4,4 +4,6 @@
     <style name="Theme.Biblioteca" parent="android:Theme.Material.Light.NoActionBar" />
 
     <style name="Theme.Marcador_dam" parent="android:Theme.Material.Light.NoActionBar" />
+
+    <style name="Theme.Socio_vm" parent="android:Theme.Material.Light.NoActionBar" />
 </resources>
